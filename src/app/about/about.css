@@ -19,9 +19,9 @@
 
 /* hanging words */
 .ab-hang { position: relative; height: 100vh; min-height: 720px; }
-.ab-tag { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; cursor: grab; z-index: 1; }
-.ab-string { position: absolute; top: 0; left: 50%; width: 1px; background: #bdbdbd; }
-.ab-card { position: relative; display: block; padding: 6px 14px 4px; background: #f2eeee; font-size: clamp(40px, 4.6vw, 66px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; box-shadow: 0 30px 30px -22px rgba(0, 0, 0, 0.28); }
+.ab-tag { position: absolute; top: 0; left: var(--x); z-index: var(--z); display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; cursor: grab; }
+.ab-string { position: absolute; top: 0; left: 50%; width: 1px; height: var(--drop); background: #bdbdbd; }
+.ab-card { position: relative; display: block; margin-top: var(--drop); white-space: nowrap; padding: 6px 14px 4px; background: #f2eeee; font-size: clamp(40px, 4.6vw, 66px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; box-shadow: 0 30px 30px -22px rgba(0, 0, 0, 0.28); }
 .ab-intro { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); width: min(380px, calc(100% - 40px)); text-align: center; font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -0.03em; color: #2c2c2c; }
 
 /* expertise */
@@ -146,4 +146,10 @@
   .ab-card { font-size: 34px; }
   .ab-faq-row { grid-template-columns: 1fr; }
   .ab-faq-row .a { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 860px) {
+  /* phones and portrait tablets: three rows of two words so every word fits */
+  .ab-tag { left: var(--xm); z-index: var(--zm); }
+  .ab-string { height: var(--drop-m); }
+  .ab-card { margin-top: var(--drop-m); font-size: clamp(26px, 8vw, 34px); padding: 5px 11px 3px; }
 }

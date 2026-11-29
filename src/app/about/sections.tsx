@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform, useMotionValueEvent } from "framer-motion";
+import { AnimatePresence, motion, type MotionStyle, useMotionValue, useScroll, useSpring, useTransform, useMotionValueEvent } from "framer-motion";
 import { about, site, works } from "@/lib/content";
 import { Fade, Lines } from "@/components/ui/Reveal";
 import "./about.css";
@@ -43,10 +43,14 @@ export function Who() {
 }
 
 /* 1. Words hanging on strings, swaying with the pointer */
+// x = left edge in %, y = row. "m" is the phone layout: three rows of two,
+// so long words like "Remember" never run off a narrow screen.
 const SPOTS = [
-  { x: 6, y: 0 }, { x: 35, y: 0 }, { x: 65, y: 0 },
-  { x: 18, y: 1 }, { x: 52, y: 1 }, { x: 84, y: 1 },
+  { x: 6, y: 0, mx: 5, my: 0 }, { x: 35, y: 0, mx: 50, my: 0 }, { x: 65, y: 0, mx: 22, my: 1 },
+  { x: 18, y: 1, mx: 58, my: 1 }, { x: 52, y: 1, mx: 4, my: 2 }, { x: 84, y: 1, mx: 58, my: 2 },
 ];
+const DROP = [120, 300];
+const DROP_M = [120, 200, 280];
 export function Hanging() {
   return (
     <section className="ab-hang">
@@ -63,7 +67,12 @@ function Tag({ word, i }: { word: string; i: number }) {
   return (
     <motion.div
       className="ab-tag"
-      style={{ left: `${s.x}%`, rotate: spring }}
+      style={{
+        "--x": `${s.x}%`, "--xm": `${s.mx}%`,
+        "--drop": `${DROP[s.y]}px`, "--drop-m": `${DROP_M[s.my]}px`,
+        "--z": 2 - s.y, "--zm": 3 - s.my,
+        rotate: spring,
+      } as unknown as MotionStyle}
       initial={{ y: "-120%" }}
       animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 70, damping: 9, delay: 0.15 + i * 0.09 }}
@@ -73,8 +82,8 @@ function Tag({ word, i }: { word: string; i: number }) {
       }}
       onPointerLeave={() => { last.current = null; rot.set(0); }}
     >
-      <i className="ab-string" style={{ height: s.y ? 300 : 120 }} />
-      <span className="ab-card" style={{ marginTop: s.y ? 300 : 120 }}>{word}</span>
+      <i className="ab-string" />
+      <span className="ab-card">{word}</span>
     </motion.div>
   );
 }
